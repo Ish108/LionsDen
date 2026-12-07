@@ -7,7 +7,7 @@ out/
 
 # Local verification / tooling / runtime leads
 .playwright-mcp/
-data/
+/data/
 Website Skills/
 scripts/tmp-*
 
