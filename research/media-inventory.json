@@ -1,0 +1,187 @@
+{
+  "brand": {
+    "logo": "https://www.lionsdenfightclub.com/static/media/logo.6883f817226f27586f3c.png",
+    "favicon_and_og": "https://api.lionsdenfightclub.com/api/v1/files/1729667134501.png"
+  },
+  "hero_and_backgrounds": {
+    "hero_main": "https://www.lionsdenfightclub.com/static/media/hero-img.605ad291f3cb5f35fdb4.webp",
+    "warriors_den_feature": "https://www.lionsdenfightclub.com/static/media/wraris-den%20(1).39b614a58faf60ac37ba.webp",
+    "feature_fighter_cutout": "https://www.lionsdenfightclub.com/static/media/fea2.ce835603fde80e5af7b4.png",
+    "feature_bg": "https://www.lionsdenfightclub.com/static/media/fea-bg.760d907c4cdb35857858.png",
+    "feature_overlay": "https://www.lionsdenfightclub.com/static/media/fea-ovelay.b553e0d4be596340cadf.webp",
+    "about_photo": "https://www.lionsdenfightclub.com/static/media/about.a2fee523a6097ddd68ea.jpg",
+    "about_accent_svg": "https://www.lionsdenfightclub.com/static/media/about-14.90697b55db4f4514d7ec23905405b4dc.svg",
+    "training_feedback_photo": "https://api.lionsdenfightclub.com/api/v1/files/1729667633011.jpg",
+    "service_shared_secondary_photo": "https://api.lionsdenfightclub.com/api/v1/files/1729678398592.jpg"
+  },
+  "special_programs": [
+    {
+      "title": "12 WEEKS TRANSFORMATION PROGRAM",
+      "image": "https://api.lionsdenfightclub.com/api/v1/files/1729802704347.jpeg"
+    },
+    {
+      "title": "Kick Boxing",
+      "image": "https://api.lionsdenfightclub.com/api/v1/files/1729670298546.jpg"
+    }
+  ],
+  "coaches": [
+    {
+      "name": "Vijay Saini (A Lion)",
+      "role": "Founder",
+      "portrait": "https://api.lionsdenfightclub.com/api/v1/files/1729788544509.jpeg",
+      "founder_about_cutout": "https://api.lionsdenfightclub.com/api/v1/files/1729667323072.png"
+    },
+    {
+      "name": "Aakash Saini (Shadow)",
+      "role": "Director & Head Coach",
+      "portrait": "https://api.lionsdenfightclub.com/api/v1/files/1729788694932.jpeg"
+    },
+    {
+      "name": "Waris Khan (The Mighty Striker)",
+      "role": "Head Coach",
+      "portrait": "https://api.lionsdenfightclub.com/api/v1/files/1729789083565.jpeg"
+    },
+    {
+      "name": "Harsh (The Golden Knight)",
+      "role": "Head Coach",
+      "portrait": "https://api.lionsdenfightclub.com/api/v1/files/1729789256836.jpeg"
+    },
+    {
+      "name": "Ankit Chauhan (Ankit The Kong)",
+      "role": "Senior Coach",
+      "portrait": "https://api.lionsdenfightclub.com/api/v1/files/1729789500567.jpeg"
+    },
+    {
+      "name": "Vikas Saini (Lion Heart)",
+      "role": "Senior Coach",
+      "portrait": "https://api.lionsdenfightclub.com/api/v1/files/1761570389204.jpeg"
+    },
+    {
+      "name": "Shivam Prajapati",
+      "role": "Coach",
+      "portrait": "https://api.lionsdenfightclub.com/api/v1/files/1790658462625.jpeg"
+    },
+    {
+      "name": "Vineet Saini",
+      "role": "Coach & Certified Kids Trainer",
+      "portrait": "https://api.lionsdenfightclub.com/api/v1/files/1790658612941.jpeg"
+    }
+  ],
+  "programs": [
+    {
+      "slug": "fitness-and-kickboxing",
+      "card_image": "https://www.lionsdenfightclub.com/static/media/fitness-kick.8dcc45228db549c8513e.jpg",
+      "detail_hero": "https://api.lionsdenfightclub.com/api/v1/files/1729668714449.jpg"
+    },
+    {
+      "slug": "boxing",
+      "card_image": "https://www.lionsdenfightclub.com/static/media/boxing.eb2cbcb4e3b1529370e5.jpg",
+      "detail_hero": "https://api.lionsdenfightclub.com/api/v1/files/1729669039745.jpg"
+    },
+    {
+      "slug": "kickboxing",
+      "card_image": "https://www.lionsdenfightclub.com/static/media/kick-boxing.9cf546f0c3fb3384fcee.jpg",
+      "detail_hero": "https://api.lionsdenfightclub.com/api/v1/files/1729675537832.jpg"
+    },
+    {
+      "slug": "jiu-jitsu",
+      "card_image": "https://www.lionsdenfightclub.com/static/media/jui-jitsu.9e14c8f8dc142ee8b22a.jpg",
+      "detail_hero": "https://api.lionsdenfightclub.com/api/v1/files/1729675899067.jpg"
+    },
+    {
+      "slug": "kids-self-defense",
+      "card_image": "https://www.lionsdenfightclub.com/static/media/kids.7e0bf2d054980f619c66.jpg",
+      "detail_hero": "https://api.lionsdenfightclub.com/api/v1/files/1729676369161.jpg"
+    },
+    {
+      "slug": "self-defence",
+      "card_image": "https://www.lionsdenfightclub.com/static/media/self-defence.3ee48147d1eadd49c9e4.jpg",
+      "detail_hero": "https://api.lionsdenfightclub.com/api/v1/files/1729676634253.jpg"
+    },
+    {
+      "slug": "muay-thai",
+      "card_image": "https://www.lionsdenfightclub.com/static/media/muay-thai.a859c2fb3b96d80f5ab2.jpg",
+      "detail_hero": "https://api.lionsdenfightclub.com/api/v1/files/1729676888969.jpg"
+    },
+    {
+      "slug": "wrestling",
+      "card_image": "https://www.lionsdenfightclub.com/static/media/wrestling.06928e8f90de4bb43a56.jpg",
+      "detail_hero": "https://api.lionsdenfightclub.com/api/v1/files/1729677139156.jpg"
+    },
+    {
+      "slug": "mixed-martial",
+      "card_image": "https://www.lionsdenfightclub.com/static/media/mma.77424b9cfb1cd2cc1407.jpg",
+      "detail_hero": "https://api.lionsdenfightclub.com/api/v1/files/1729677422875.jpg"
+    },
+    {
+      "slug": "fitness",
+      "card_image": "https://www.lionsdenfightclub.com/static/media/fitness.72ab2006e5604e62bbf6.jpg",
+      "detail_hero": "https://api.lionsdenfightclub.com/api/v1/files/1729677669114.jpg"
+    }
+  ],
+  "branch_weekly_schedules": {
+    "amar-colony": [
+      "https://api.lionsdenfightclub.com/api/v1/files/1793692809594.jpeg",
+      "https://api.lionsdenfightclub.com/api/v1/files/1793692811777.jpeg",
+      "https://api.lionsdenfightclub.com/api/v1/files/1793692810907.jpeg",
+      "https://api.lionsdenfightclub.com/api/v1/files/1793692815051.jpeg",
+      "https://api.lionsdenfightclub.com/api/v1/files/1793692813835.jpeg",
+      "https://api.lionsdenfightclub.com/api/v1/files/1793692812836.jpeg"
+    ],
+    "ghaziabad": [
+      "https://api.lionsdenfightclub.com/api/v1/files/1793692755846.jpeg",
+      "https://api.lionsdenfightclub.com/api/v1/files/1793692756888.jpeg",
+      "https://api.lionsdenfightclub.com/api/v1/files/1793692757962.jpeg",
+      "https://api.lionsdenfightclub.com/api/v1/files/1793692759290.jpeg",
+      "https://api.lionsdenfightclub.com/api/v1/files/1793692760469.jpeg",
+      "https://api.lionsdenfightclub.com/api/v1/files/1793692761702.jpeg"
+    ],
+    "chhatarpur": [
+      "https://api.lionsdenfightclub.com/api/v1/files/1793692922946.jpeg",
+      "https://api.lionsdenfightclub.com/api/v1/files/1793692924423.jpeg",
+      "https://api.lionsdenfightclub.com/api/v1/files/1793692925769.jpeg",
+      "https://api.lionsdenfightclub.com/api/v1/files/1793692927098.jpeg",
+      "https://api.lionsdenfightclub.com/api/v1/files/1793692928718.jpeg",
+      "https://api.lionsdenfightclub.com/api/v1/files/1793692930110.jpeg"
+    ],
+    "bangalore": [
+      "https://api.lionsdenfightclub.com/api/v1/files/1793693105018.jpeg",
+      "https://api.lionsdenfightclub.com/api/v1/files/1793693106042.jpeg",
+      "https://api.lionsdenfightclub.com/api/v1/files/1793693107434.jpeg",
+      "https://api.lionsdenfightclub.com/api/v1/files/1793693108955.jpeg",
+      "https://api.lionsdenfightclub.com/api/v1/files/1793693110194.jpeg",
+      "https://api.lionsdenfightclub.com/api/v1/files/1793693111396.jpeg"
+    ],
+    "faridabad": [
+      "https://api.lionsdenfightclub.com/api/v1/files/1793693037914.jpeg",
+      "https://api.lionsdenfightclub.com/api/v1/files/1793693039700.jpeg",
+      "https://api.lionsdenfightclub.com/api/v1/files/1793693040836.jpeg",
+      "https://api.lionsdenfightclub.com/api/v1/files/1793693042101.jpeg",
+      "https://api.lionsdenfightclub.com/api/v1/files/1793693043432.jpeg",
+      "https://api.lionsdenfightclub.com/api/v1/files/1793693044535.jpeg"
+    ],
+    "mayur-vihar": [
+      "https://api.lionsdenfightclub.com/api/v1/files/1793692696273.jpeg",
+      "https://api.lionsdenfightclub.com/api/v1/files/1793692698115.jpeg",
+      "https://api.lionsdenfightclub.com/api/v1/files/1793692699211.jpeg",
+      "https://api.lionsdenfightclub.com/api/v1/files/1793692700353.jpeg",
+      "https://api.lionsdenfightclub.com/api/v1/files/1793692701567.jpeg",
+      "https://api.lionsdenfightclub.com/api/v1/files/1793692702610.jpeg"
+    ]
+  },
+  "blogs": [
+    {
+      "title": "The Art of Showing Up",
+      "author": "Ruhi Ahuja",
+      "image": "https://api.lionsdenfightclub.com/api/v1/blog/files/1763186302110.jpg"
+    }
+  ],
+  "videos": [
+    {
+      "title": "Boxing First Punch JAB | Boxing Tutorial For Beginner",
+      "url": "https://www.youtube.com/watch?v=5abqE8yvwcE",
+      "thumbnail": "https://i.ytimg.com/vi/5abqE8yvwcE/sddefault.jpg",
+      "channel": "https://www.youtube.com/channel/UCI78Tk4AUlLdEP41KwHAcjw"
+    }
+  ]
+}

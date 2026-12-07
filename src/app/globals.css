@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #08090a;
+  --bg-surface: #101114;
+  --bg-surface-elevated: #16181c;
+  --bg-ticker: #8b909b;
+  --border-grid: #1d1f24;
+  --border-strong: #2d3038;
+  --ink-primary: #f4f2ec;
+  --ink-secondary: #a6a8b0;
+  --ink-muted: #888c96;
+  --accent-gold: #e29a21;
+  --accent-gold-hover: #f2ac33;
+  --accent-bronze: #b87d2b;
+  --danger: #ef4444;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    scroll-behavior: auto;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: var(--accent-gold);
+    color: #08090a;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-gold);
+    outline-offset: 2px;
+  }
+
+  /* Prevent bright browser autofill flash on obsidian inputs */
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  select:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0 1000px #101114 inset !important;
+    -webkit-text-fill-color: #f4f2ec !important;
+    caret-color: #e29a21;
+    transition: background-color 5000s ease-in-out 0s;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display), Impact, sans-serif;
+  letter-spacing: -0.015em;
+  line-height: 0.92;
+  text-transform: uppercase;
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Architectural subtle background grid */
+.arch-grid-lines {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 25% 100%, 100% 100vh;
+}
+
+/* Marquee animation for discipline ticker */
+@keyframes ticker-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-ticker {
+  display: flex;
+  width: max-content;
+  animation: ticker-scroll 26s linear infinite;
+}
+
+.animate-ticker:hover {
+  animation-play-state: paused;
+}
+
+/* Chamfered combat frame clip-path */
+.chamfer-card {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body {
+    cursor: url("/cursors/lion-claw-32.png") 2 2, auto;
+  }
+
+  html.claw-cursor-active,
+  html.claw-cursor-active * {
+    cursor: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ticker {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto !important;
+  }
+}

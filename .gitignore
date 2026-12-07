@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# Next.js build outputs
+.next/
+out/
+
+# Local verification / tooling / runtime leads
+.playwright-mcp/
+data/
+Website Skills/
+scripts/tmp-*
+
+# Environment & TypeScript build cache
+.env*
+*.tsbuildinfo
+next-env.d.ts
+
+# OS artifacts
+.DS_Store
+Thumbs.db
