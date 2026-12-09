@@ -1,7 +1,8 @@
 "use client";
 
 import React from "react";
-import { BRANCHES, BRAND_INFO } from "@/data/lionsden";
+import Link from "next/link";
+import { BRANCHES, BRAND_INFO, DISCIPLINES } from "@/data/lionsden";
 import { Play } from "lucide-react";
 
 interface FooterProps {
@@ -53,9 +54,12 @@ export default function Footer({ onReplayIntro }: FooterProps) {
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               {BRANCHES.map((branch) => (
                 <div key={branch.id} className="border-l border-[#2D3038] pl-3">
-                  <div className="font-mono-tech text-[11px] text-[#F4F2EC]">
-                    {branch.name}
-                  </div>
+                  <Link
+                    href={`/branches/${branch.id}`}
+                    className="font-mono-tech inline-flex min-h-[36px] items-center text-[11px] text-[#F4F2EC] transition-colors hover:text-[#E29A21]"
+                  >
+                    {branch.name} →
+                  </Link>
                   <p className="mt-0.5 text-[11px] leading-snug text-[#888C96]">
                     {branch.address}
                   </p>
@@ -115,6 +119,24 @@ export default function Footer({ onReplayIntro }: FooterProps) {
                 </a>
               ))}
             </div>
+          </div>
+        </div>
+
+        {/* Internal Program Links for SEO & Direct Navigation */}
+        <div className="border-b border-[#1D1F24] py-6">
+          <div className="font-mono-tech mb-3 text-[10px] text-[#888C96]">
+            TRAINING PROGRAMS
+          </div>
+          <div className="flex flex-wrap gap-x-4 gap-y-1">
+            {DISCIPLINES.map((disc) => (
+              <Link
+                key={disc.id}
+                href={`/programs/${disc.id}`}
+                className="font-mono-tech inline-flex min-h-[36px] items-center text-[11px] text-[#A6A8B0] transition-colors hover:text-[#E29A21]"
+              >
+                {disc.shortName}
+              </Link>
+            ))}
           </div>
         </div>
 

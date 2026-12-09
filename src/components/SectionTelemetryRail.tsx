@@ -10,12 +10,14 @@ const RAIL_SECTIONS = [
   { id: "hero", num: "00", label: "DEN" },
   { id: "academy", num: "01", label: "SANCTUARY" },
   { id: "disciplines", num: "02", label: "DISCIPLINES" },
-  { id: "lineage", num: "03", label: "LINEAGE" },
-  { id: "timetable", num: "04", label: "TIMETABLE" },
-  { id: "results", num: "05", label: "RESULTS" },
-  { id: "membership", num: "06", label: "MEMBERSHIP" },
-  { id: "faq", num: "07", label: "FAQ" },
-  { id: "trial", num: "08", label: "FREE TRIAL" },
+  { id: "fight-path", num: "03", label: "FIGHT PATH" },
+  { id: "lineage", num: "04", label: "LINEAGE" },
+  { id: "gallery", num: "05", label: "ARENA" },
+  { id: "timetable", num: "06", label: "TIMETABLE" },
+  { id: "results", num: "07", label: "RESULTS" },
+  { id: "membership", num: "08", label: "MEMBERSHIP" },
+  { id: "faq", num: "09", label: "FAQ" },
+  { id: "trial", num: "10", label: "FREE TRIAL" },
 ];
 
 export default function SectionTelemetryRail({ visible }: SectionTelemetryRailProps) {

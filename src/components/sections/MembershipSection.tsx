@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import { BRANCHES } from "@/data/lionsden";
 
 interface MembershipSectionProps {
@@ -230,13 +231,16 @@ export default function MembershipSection({
         </div>
 
         {/* Bottom Branch Line */}
-        <div className="mt-10 flex flex-col items-center justify-between gap-2 border-t border-[#1D1F24] pt-4 sm:flex-row">
+        <div className="relative z-30 mt-10 flex flex-col items-center justify-between gap-3 border-t border-[#1D1F24] pt-4 sm:flex-row">
           <span className="font-mono-tech text-[10px] text-[#888C96]">
             LION&apos;S DEN FIGHT CLUB // ZERO HIDDEN FEES
           </span>
-          <span className="font-mono-tech text-[10px] text-[#888C96]">
-            AMAR COLONY • CHHATARPUR • GHAZIABAD • MAYUR VIHAR • FARIDABAD • BENGALURU
-          </span>
+          <Link
+            href={`/branches/${activeBranch.id}`}
+            className="font-mono-tech inline-flex min-h-[36px] items-center text-[11px] text-[#E29A21] transition-colors hover:text-[#F4F2EC]"
+          >
+            VIEW {activeBranch.name} BRANCH PAGE &amp; MAP →
+          </Link>
         </div>
       </div>
     </section>

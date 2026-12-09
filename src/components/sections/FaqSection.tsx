@@ -2,30 +2,7 @@
 
 import React, { useState } from "react";
 import { Plus, Minus, MessageCircle } from "lucide-react";
-import { BRAND_INFO } from "@/data/lionsden";
-
-const FAQ_ITEMS = [
-  {
-    q: "DO I NEED PRIOR FIGHTING EXPERIENCE OR PEAK FITNESS TO JOIN?",
-    a: "Zero prior experience is needed. Every coach is an active pro fighter who pairs absolute beginners separately from competition sparring. We teach footwork, guard, bag work, and conditioning step by step at your pace.",
-  },
-  {
-    q: "WHAT DO I BRING FOR MY FREE 1-DAY TRIAL CLASS?",
-    a: "Just comfortable athletic wear and a water bottle. Hand wraps, loaner boxing gloves, and sanitized mats are provided free at all 6 branches across Delhi NCR and Bengaluru.",
-  },
-  {
-    q: "IS IT SAFE FOR WOMEN & KIDS (AGES 6–12)?",
-    a: "Yes. We run dedicated beginner-friendly batches, Women's Self-Defense classes, and structured Kids Martial Arts batches every Monday–Saturday from 4:00 PM to 6:00 PM under strict coach supervision.",
-  },
-  {
-    q: "HOW MUCH DOES MEMBERSHIP COST AFTER THE FREE TRIAL?",
-    a: "Transparent pricing with zero hidden fees: Monthly starts from ₹5,000, 3 Months from ₹11,500, 6 Months (most popular) from ₹21,000, and 1 Year from ₹32,000 depending on branch and category (Male, Female, Couple, or Kids). There is zero obligation to enroll after your trial.",
-  },
-  {
-    q: "WHICH BRANCHES OFFER MORNING & EVENING TIMINGS?",
-    a: "All 6 Lion's Den academies (Amar Colony HQ, Chhatarpur, Ghaziabad, Mayur Vihar, Faridabad, and Bengaluru BTM) operate Monday–Saturday from 06:00 AM to 09:00 PM with unified coaching standards.",
-  },
-];
+import { BRAND_INFO, FAQ_ITEMS } from "@/data/lionsden";
 
 export default function FaqSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);

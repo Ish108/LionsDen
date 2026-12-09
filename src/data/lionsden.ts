@@ -13,9 +13,31 @@ export interface BranchInfo {
   city: string;
   shortLabel: string;
   address: string;
+  addressLocality: string;
+  addressRegion: string;
+  postalCode: string;
   coordinates: string;
+  lat: number;
+  lng: number;
+  googleMapsUrl: string;
+  landmark: string;
+  localSeoSummary: string;
   isHQ?: boolean;
   pricing: BranchPricingTier[];
+}
+
+export interface FaqItem {
+  q: string;
+  a: string;
+}
+
+export interface GalleryItem {
+  id: string;
+  src: string;
+  alt: string;
+  title: string;
+  category: "FACILITY" | "STRIKING" | "GRAPPLING & KIDS";
+  disciplineId: string;
 }
 
 export interface DisciplineInfo {
@@ -137,7 +159,17 @@ export const BRANCHES: BranchInfo[] = [
     city: "NEW DELHI (HQ)",
     shortLabel: "AMAR COLONY",
     address: "E-32A Basement, Amar Colony, Lajpat Nagar, New Delhi 110024",
+    addressLocality: "Amar Colony, Lajpat Nagar, New Delhi",
+    addressRegion: "DL",
+    postalCode: "110024",
     coordinates: "28.5594° N, 77.2409° E",
+    lat: 28.5594,
+    lng: 77.2409,
+    googleMapsUrl:
+      "https://www.google.com/maps/search/?api=1&query=Lion%27s+Den+Fight+Club+E-32A+Amar+Colony+Lajpat+Nagar+New+Delhi+110024",
+    landmark: "Near Amar Colony Market & Moolchand / Lajpat Nagar Metro",
+    localSeoSummary:
+      "Lion's Den Fight Club Amar Colony (E-32A Basement, Lajpat Nagar IV, New Delhi 110024) is the founding headquarters academy established in 2019 by MFN 1 and Phuket Muay Thai veteran Vijay Saini. Rated 4.8 out of 5 across 234+ Google reviews, the Amar Colony gym trains beginners, women, kids (ages 6–12), and active pro MMA fighters in Mixed Martial Arts, Muay Thai, Boxing, Wrestling, Brazilian Jiu-Jitsu, and 12-Week Body Transformation. Morning batches run 06:00 AM–09:00 AM, kids batches run 04:00 PM–06:00 PM, and evening adult sessions run 06:00 PM–09:00 PM Monday through Saturday. Monthly memberships start at ₹5,000 for adults (₹4,000 for kids), with 3-month, 6-month (₹21,000), and annual plans (₹30,000), and every new visitor receives a free 1-day trial session with loaner gloves provided.",
     isHQ: true,
     pricing: DELHI_NCR_STANDARD_PRICING,
   },
@@ -147,7 +179,17 @@ export const BRANCHES: BranchInfo[] = [
     city: "SOUTH DELHI",
     shortLabel: "CHHATARPUR",
     address: "Kh 619/7 min, opp. Tivoli Garden, Block A1, Chhatarpur, New Delhi 110074",
+    addressLocality: "Chhatarpur, South Delhi",
+    addressRegion: "DL",
+    postalCode: "110074",
     coordinates: "28.4962° N, 77.1847° E",
+    lat: 28.4962,
+    lng: 77.1847,
+    googleMapsUrl:
+      "https://www.google.com/maps/search/?api=1&query=Lion%27s+Den+Fight+Club+Chhatarpur+Tivoli+Garden+New+Delhi+110074",
+    landmark: "Opposite Tivoli Garden Resort, Chhatarpur Road",
+    localSeoSummary:
+      "Lion's Den Fight Club Chhatarpur (Kh 619/7 min, opposite Tivoli Garden, Block A1, New Delhi 110074) brings pro-fighter-led MMA, Muay Thai, Wrestling, Boxing, and BJJ coaching to South Delhi and Mehrauli. Every session is guided personally by active competitive fighters following Founder Vijay Saini's curriculum, making the mat welcoming for first-time fitness beginners, self-defense learners, and aspiring cage athletes alike. Open Monday to Saturday with dedicated morning batches (06:00 AM–09:00 AM), Kids Self-Defense (04:00 PM–06:00 PM), and evening adult combat classes (06:00 PM–09:00 PM). Transparent plans start at ₹5,000/month (₹4,000/month for kids), ₹12,000 for 3 months, ₹21,000 for 6 months, and ₹30,000 annually, beginning with an obligation-free 1-day trial.",
     pricing: DELHI_NCR_STANDARD_PRICING,
   },
   {
@@ -156,7 +198,17 @@ export const BRANCHES: BranchInfo[] = [
     city: "UTTAR PRADESH",
     shortLabel: "GHAZIABAD",
     address: "C-39 RDC, Lion's Den, Raj Nagar, Ghaziabad, Uttar Pradesh 201002",
+    addressLocality: "RDC Raj Nagar, Ghaziabad",
+    addressRegion: "UP",
+    postalCode: "201002",
     coordinates: "28.6757° N, 77.4433° E",
+    lat: 28.6757,
+    lng: 77.4433,
+    googleMapsUrl:
+      "https://www.google.com/maps/search/?api=1&query=Lion%27s+Den+Fight+Club+C-39+RDC+Raj+Nagar+Ghaziabad+201002",
+    landmark: "Central RDC Market District, Raj Nagar",
+    localSeoSummary:
+      "Lion's Den Fight Club Ghaziabad (C-39 RDC, Raj Nagar, Ghaziabad, UP 201002) is the premier combat sports and fitness academy in Indirapuram-Ghaziabad-Raj Nagar corridor. Offering structured coaching across 10 programs including Mixed Martial Arts, Muay Thai, Kickboxing, Wrestling, Brazilian Jiu-Jitsu, Boxing, Kids Martial Arts, and 12-Week Transformation, all instruction comes directly from experienced fighters rather than generic commercial gym trainers. Training runs Monday through Saturday across morning (06:00 AM–09:00 AM), kids 6–12 (04:00 PM–06:00 PM), and evening adult (06:00 PM–09:00 PM) slots. Membership starts at ₹5,000 monthly (₹4,000 for kids), ₹12,000 quarterly, ₹21,000 for 6 months, and ₹30,000 yearly with complimentary loaner gear on your free 1-day trial.",
     pricing: DELHI_NCR_STANDARD_PRICING,
   },
   {
@@ -165,7 +217,17 @@ export const BRANCHES: BranchInfo[] = [
     city: "EAST DELHI",
     shortLabel: "MAYUR VIHAR",
     address: "Mayur Vihar Combat Center, East Delhi (Contact +91 98997 62760 for gate access)",
+    addressLocality: "Mayur Vihar, East Delhi",
+    addressRegion: "DL",
+    postalCode: "110091",
     coordinates: "28.6078° N, 77.2941° E",
+    lat: 28.6078,
+    lng: 77.2941,
+    googleMapsUrl:
+      "https://www.google.com/maps/search/?api=1&query=Lion%27s+Den+Fight+Club+Mayur+Vihar+East+Delhi",
+    landmark: "Mayur Vihar Phase I & Noida Link Corridor",
+    localSeoSummary:
+      "Lion's Den Fight Club Mayur Vihar serves East Delhi and Noida border residents with championship-pedigree MMA, Muay Thai, Boxing, Wrestling, and self-defense training. Built on direct coach mentorship and small-group technical attention, beginners build cardio, posture, and real striking/grappling defense safely from day one without intimidation. Open Monday to Saturday during morning adult (06:00 AM–09:00 AM), kids 6–12 (04:00 PM–06:00 PM), and evening adult (06:00 PM–09:00 PM) batches. Fees start at ₹5,000/month (₹4,000/month kids), ₹12,000 for 3 months, ₹21,000 for 6 months, and ₹30,000/year, with discounted couple packages from ₹9,000/month. Call +91 98997 62760 for exact gate directions and instant trial slot confirmation.",
     pricing: [
       { package: "Monthly", durationMonths: 1, male: 5000, female: 5000, couple: 9000, kids: 4000 },
       { package: "3 Months", durationMonths: 3, male: 12000, female: 12000, couple: 21000, kids: 9600 },
@@ -179,7 +241,17 @@ export const BRANCHES: BranchInfo[] = [
     city: "HARYANA",
     shortLabel: "FARIDABAD",
     address: "JMD Market, Sector 42 Area, Faridabad, Haryana",
+    addressLocality: "Sector 42, Faridabad",
+    addressRegion: "HR",
+    postalCode: "121010",
     coordinates: "28.4610° N, 77.3007° E",
+    lat: 28.461,
+    lng: 77.3007,
+    googleMapsUrl:
+      "https://www.google.com/maps/search/?api=1&query=Lion%27s+Den+Fight+Club+JMD+Market+Sector+42+Faridabad+Haryana",
+    landmark: "JMD Market / Surajkund Badarpur Road Corridor",
+    localSeoSummary:
+      "Lion's Den Fight Club Faridabad (JMD Market, Sector 42 Area, Faridabad, Haryana) delivers full-spectrum MMA, Muay Thai, Boxing, Wrestling, Brazilian Jiu-Jitsu, and Women's Self-Defense coaching along the Surajkund–South Delhi corridor. Athletes train under active Lion's Den fighter-coaches across beginner fitness tracks and competition prep Monday to Saturday from 06:00 AM–09:00 AM (adults morning), 04:00 PM–06:00 PM (kids ages 6–12), and 06:00 PM–09:00 PM (adults evening). Faridabad features accessible local fee tiers starting at ₹4,000/month male and ₹3,500/month for women & kids (couples ₹6,500/month), ₹8,400–₹9,600 quarterly, ₹14,700–₹16,800 for 6 months, and ₹21,000–₹24,000 annually, including a 100% free 1-day trial session.",
     pricing: [
       { package: "Monthly", durationMonths: 1, male: 4000, female: 3500, couple: 6500, kids: 3500 },
       { package: "3 Months", durationMonths: 3, male: 9600, female: 8400, couple: 15600, kids: 8400 },
@@ -193,7 +265,17 @@ export const BRANCHES: BranchInfo[] = [
     city: "KARNATAKA",
     shortLabel: "BENGALURU",
     address: "118, 2nd Cross, 3rd Main Road, Mico Layout, BTM Layout 2nd Stage, Bengaluru 560076",
+    addressLocality: "BTM Layout 2nd Stage, Bengaluru",
+    addressRegion: "KA",
+    postalCode: "560076",
     coordinates: "12.9166° N, 77.6101° E",
+    lat: 12.9166,
+    lng: 77.6101,
+    googleMapsUrl:
+      "https://www.google.com/maps/search/?api=1&query=Lion%27s+Den+Fight+Club+118+2nd+Cross+Mico+Layout+BTM+Layout+Bengaluru+560076",
+    landmark: "Mico Layout, BTM Layout 2nd Stage near Silk Board / Koramangala",
+    localSeoSummary:
+      "Lion's Den Fight Club Bengaluru (118, 2nd Cross, 3rd Main Road, Mico Layout, BTM Layout 2nd Stage, Bengaluru 560076) brings India's #1 mixed martial arts curriculum from Delhi NCR straight to South Bengaluru's tech & residential hub. Rated among top combat gyms near Koramangala, HSR, and Jayanagar, our BTM academy runs morning batches (06:00 AM–09:00 AM), kids 6–12 classes (04:00 PM–06:00 PM), and evening adult sessions (06:00 PM–09:00 PM) Monday through Saturday. Master MMA, Muay Thai, Boxing, Wrestling, Jiu-Jitsu, Self-Defense, and 12-Week Transformation with active pro fighter coaching. Plans begin at ₹5,000 monthly (₹4,000 kids), ₹12,000 for 3 months, ₹22,000 for 6 months, and ₹36,000 annually — start with a free 1-day trial pass.",
     pricing: [
       { package: "Monthly", durationMonths: 1, male: 5000, female: 5000, couple: 9000, kids: 4000 },
       { package: "3 Months", durationMonths: 3, male: 12000, female: 12000, couple: 22000, kids: 10000 },
@@ -726,3 +808,145 @@ export const COMMUNITY_ARTICLE = {
     },
   ],
 };
+
+export const FAQ_ITEMS: FaqItem[] = [
+  {
+    q: "DO I NEED PRIOR FIGHTING EXPERIENCE OR PEAK FITNESS TO JOIN?",
+    a: "Zero prior experience is needed. Every coach is an active pro fighter who pairs absolute beginners separately from competition sparring. We teach footwork, guard, bag work, and conditioning step by step at your pace.",
+  },
+  {
+    q: "WHAT DO I BRING FOR MY FREE 1-DAY TRIAL CLASS?",
+    a: "Just comfortable athletic wear and a water bottle. Hand wraps, loaner boxing gloves, and sanitized mats are provided free at all 6 branches across Delhi NCR and Bengaluru.",
+  },
+  {
+    q: "IS IT SAFE FOR WOMEN & KIDS (AGES 6–12)?",
+    a: "Yes. We run dedicated beginner-friendly batches, Women's Self-Defense classes, and structured Kids Martial Arts batches every Monday–Saturday from 4:00 PM to 6:00 PM under strict coach supervision.",
+  },
+  {
+    q: "HOW MUCH DOES MEMBERSHIP COST AFTER THE FREE TRIAL?",
+    a: "Transparent pricing with zero hidden fees: Monthly plans start from ₹4,000 in Faridabad (₹3,500 female/kids) and ₹5,000 across Delhi NCR & Bengaluru (₹4,000 kids), with discounted 3-Month, 6-Month, and 1-Year Apex plans plus Couples rates. Zero obligation to enroll after your trial.",
+  },
+  {
+    q: "WHICH BRANCHES OFFER MORNING & EVENING TIMINGS?",
+    a: "All 6 Lion's Den academies (Amar Colony HQ, Chhatarpur, Ghaziabad, Mayur Vihar, Faridabad, and Bengaluru BTM) operate Monday–Saturday from 06:00 AM to 09:00 PM with unified coaching standards.",
+  },
+];
+
+export const ARENA_GALLERY: GalleryItem[] = [
+  {
+    id: "gal-ring",
+    src: "/images/facility-ring.jpg",
+    alt: "Competition boxing ring, heavy bags, and mat space at Lion's Den Fight Club",
+    title: "PRO RING & HEAVY BAG FLOOR",
+    category: "FACILITY",
+    disciplineId: "mma",
+  },
+  {
+    id: "gal-about",
+    src: "/images/facility-about.jpg",
+    alt: "Athletes drilling technique inside Lion's Den Fight Club main arena",
+    title: "COACHED SPARRING & PAD WORK",
+    category: "FACILITY",
+    disciplineId: "muay-thai",
+  },
+  {
+    id: "gal-training",
+    src: "/images/facility-training.jpg",
+    alt: "Evening MMA conditioning and squad session at Lion's Den Amar Colony",
+    title: "EVENING SQUAD CONDITIONING",
+    category: "FACILITY",
+    disciplineId: "mma",
+  },
+  {
+    id: "gal-muay",
+    src: "/images/programs/muay-thai.jpg",
+    alt: "Muay Thai eight-limb pad striking with coach supervision",
+    title: "SAWIT PHUKET MUAY THAI LINEAGE",
+    category: "STRIKING",
+    disciplineId: "muay-thai",
+  },
+  {
+    id: "gal-boxing",
+    src: "/images/programs/boxing.jpg",
+    alt: "Technical boxing guard, footwork, and combination drills",
+    title: "PRECISION BOXING MECHANICS",
+    category: "STRIKING",
+    disciplineId: "boxing",
+  },
+  {
+    id: "gal-mma",
+    src: "/images/programs/mma.jpg",
+    alt: "Mixed Martial Arts striking to takedown transition drill",
+    title: "BATTLE TIME MMA PREP",
+    category: "STRIKING",
+    disciplineId: "mma",
+  },
+  {
+    id: "gal-bjj",
+    src: "/images/programs/jiu-jitsu.jpg",
+    alt: "Brazilian Jiu-Jitsu positional control and submission grappling on mats",
+    title: "BRAZILIAN JIU-JITSU MAT LAB",
+    category: "GRAPPLING & KIDS",
+    disciplineId: "jiu-jitsu",
+  },
+  {
+    id: "gal-kids",
+    src: "/images/programs/kids-self-defense.jpg",
+    alt: "Kids ages 6 to 12 learning martial arts discipline and self-defense",
+    title: "YOUTH CONFIDENCE (AGES 6–12)",
+    category: "GRAPPLING & KIDS",
+    disciplineId: "kids-self-defense",
+  },
+];
+
+export const PROGRAM_COMPARISON = [
+  {
+    id: "mma",
+    discipline: "MIXED MARTIAL ARTS (MMA)",
+    bestFor: "Complete all-round fighter IQ & total athleticism",
+    cadence: "4–5 sessions / week",
+    lineage: "Vijay Saini (MFN 1) & War Council",
+  },
+  {
+    id: "muay-thai",
+    discipline: "MUAY THAI",
+    bestFor: "Devastating eight-limb striking, elbows, knees & cardio",
+    cadence: "3–4 sessions / week",
+    lineage: "Sawit Muay Thai Camp, Phuket",
+  },
+  {
+    id: "boxing",
+    discipline: "BOXING",
+    bestFor: "Crisp hand speed, head movement & high-output conditioning",
+    cadence: "3–4 sessions / week",
+    lineage: "Vikas Saini ('Lion Heart')",
+  },
+  {
+    id: "wrestling",
+    discipline: "WRESTLING & GRAPPLING",
+    bestFor: "Takedown dominance, core power & cage control",
+    cadence: "3 sessions / week",
+    lineage: "Shivam Prajapati (10+ Pro Bouts)",
+  },
+  {
+    id: "jiu-jitsu",
+    discipline: "BRAZILIAN JIU-JITSU (BJJ)",
+    bestFor: "Leverage-based ground control & submission defense",
+    cadence: "3 sessions / week",
+    lineage: "Pro Grappling Faculty",
+  },
+  {
+    id: "fitness",
+    discipline: "FITNESS & 12-WEEK TRANSFORMATION",
+    bestFor: "Measurable fat loss, lean muscle & disciplined energy",
+    cadence: "4–5 sessions / week",
+    lineage: "Structured Combat Strength Split",
+  },
+  {
+    id: "kids-self-defense",
+    discipline: "KIDS MARTIAL ARTS (6–12 YRS)",
+    bestFor: "Confidence, anti-bullying self-defense, focus & respect",
+    cadence: "3 sessions / week (4–6 PM)",
+    lineage: "Vineet Saini (Certified Youth Specialist)",
+  },
+];

@@ -1,11 +1,53 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { BRAND_INFO, COMMUNITY_ARTICLE, REVIEWS } from "@/data/lionsden";
 import { BookOpen, Star, X } from "lucide-react";
 
 export default function ResultsSection() {
   const [articleOpen, setArticleOpen] = useState(false);
+  const metricsRef = useRef<HTMLDivElement>(null);
+  const [counts, setCounts] = useState({ years: 21, branches: 6, rating: 4.8 });
+  const hasAnimated = useRef(false);
+
+  useEffect(() => {
+    const el = metricsRef.current;
+    if (!el || hasAnimated.current) return;
+
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced) {
+      hasAnimated.current = true;
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries[0]?.isIntersecting || hasAnimated.current) return;
+        hasAnimated.current = true;
+        observer.disconnect();
+
+        const duration = 1100;
+        const start = performance.now();
+        const step = (now: number) => {
+          const t = Math.min(1, (now - start) / duration);
+          const eased = 1 - Math.pow(1 - t, 3);
+          setCounts({
+            years: Math.max(1, Math.round(eased * 21)),
+            branches: Math.max(1, Math.round(eased * 6)),
+            rating: Number((eased * 4.8).toFixed(1)),
+          });
+          if (t < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      },
+      { threshold: 0.35 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   const scrollToTrial = () => {
     const el = document.querySelector("#trial");
@@ -71,13 +113,16 @@ export default function ResultsSection() {
         </div>
 
         {/* 3 Monumental Authentic Metrics matching Reference 7 */}
-        <div className="grid grid-cols-1 gap-8 border-y border-[#1D1F24] py-8 md:grid-cols-3">
+        <div
+          ref={metricsRef}
+          className="grid grid-cols-1 gap-8 border-y border-[#1D1F24] py-8 md:grid-cols-3"
+        >
           <div className="flex items-baseline gap-4">
             <span
-              className="font-display text-[#F4F2EC]"
+              className="font-display tabular-nums text-[#F4F2EC]"
               style={{ fontSize: "clamp(3.6rem, 6.2vw, 5.8rem)" }}
             >
-              21+
+              {counts.years}+
             </span>
             <div className="font-display text-2xl leading-none text-[#F4F2EC] sm:text-3xl">
               YEARS
@@ -88,10 +133,10 @@ export default function ResultsSection() {
 
           <div className="flex items-baseline gap-4 md:border-x md:border-[#1D1F24] md:px-8">
             <span
-              className="font-display text-[#F4F2EC]"
+              className="font-display tabular-nums text-[#F4F2EC]"
               style={{ fontSize: "clamp(3.6rem, 6.2vw, 5.8rem)" }}
             >
-              06
+              {String(counts.branches).padStart(2, "0")}
             </span>
             <div className="font-display text-2xl leading-none text-[#F4F2EC] sm:text-3xl">
               ACTIVE
@@ -102,10 +147,10 @@ export default function ResultsSection() {
 
           <div className="flex items-baseline gap-4 md:pl-4">
             <span
-              className="font-display text-[#E29A21]"
+              className="font-display tabular-nums text-[#E29A21]"
               style={{ fontSize: "clamp(3.6rem, 6.2vw, 5.8rem)" }}
             >
-              4.8★
+              {counts.rating.toFixed(1)}★
             </span>
             <div className="font-display text-2xl leading-none text-[#F4F2EC] sm:text-3xl">
               234+ GOOGLE

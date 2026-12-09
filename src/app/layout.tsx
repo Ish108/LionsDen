@@ -28,6 +28,37 @@ export const metadata: Metadata = {
   description:
     "Train with active professional fighters across Delhi NCR & Bengaluru. MMA, Muay Thai, Wrestling, BJJ, Boxing, Kids Self-Defense & 12-Week Transformation. 4.8★ (234+ reviews). Book your free trial pass.",
   metadataBase: new URL("https://www.lionsdenfightclub.com"),
+  alternates: {
+    canonical: "/",
+  },
+  keywords: [
+    "Lion's Den Fight Club",
+    "MMA classes in Delhi",
+    "MMA academy Amar Colony Lajpat Nagar",
+    "Muay Thai training Delhi NCR",
+    "MMA gym Chhatarpur South Delhi",
+    "MMA classes Ghaziabad Raj Nagar",
+    "MMA training Faridabad Sector 42",
+    "MMA gym Mayur Vihar",
+    "MMA academy BTM Layout Bengaluru",
+    "Boxing classes India",
+    "Brazilian Jiu Jitsu India",
+    "Kids martial arts self defense Delhi Bengaluru",
+    "12 week body transformation combat fitness",
+  ],
+  authors: [{ name: "Vijay Saini — Lion's Den Fight Club" }],
+  publisher: "Lion's Den Fight Club Pvt. Ltd.",
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
   openGraph: {
     title: "Lion's Den Fight Club — Best MMA Training Classes & Academy in India",
     description:
