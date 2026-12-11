@@ -397,8 +397,16 @@ export function LionStage3D({
       };
     };
 
+    let lastScrollY = window.scrollY || 0;
+    let scrollVelocity = 0;
+
     const tick = (time: number) => {
       lenis.raf(time * 1000);
+
+      const curScrollY = window.scrollY || 0;
+      const instantVel = Math.min(2.2, Math.abs(curScrollY - lastScrollY) * 0.018);
+      lastScrollY = curScrollY;
+      scrollVelocity = scrollVelocity * 0.88 + instantVel * 0.12;
 
       const target = measureTargetFromDOM();
       const targetOpacity = introActiveRef.current ? 0 : target.inFooterFade;
@@ -437,18 +445,20 @@ export function LionStage3D({
 
       // Subtle bronze highlight shift across compass angle & pointer hover (light only, head stays steady)
       const rad = ((compassAngleRef.current - 90) * Math.PI) / 180;
-      const ptrX = prefersReducedMotion ? 0 : pointerTargetRef.current.x * 1.1;
-      const ptrY = prefersReducedMotion ? 0 : pointerTargetRef.current.y * 0.7;
+      const ptrX = prefersReducedMotion ? 0 : pointerTargetRef.current.x * 1.45;
+      const ptrY = prefersReducedMotion ? 0 : pointerTargetRef.current.y * 0.95;
       goldKey.position.set(
         -2.6 + Math.cos(rad) * 2.0 + ptrX,
         2.2 - Math.sin(rad) * 1.0 + ptrY,
         5.4
       );
+      steelRim.position.set(4.8 - ptrX * 0.8, 1.8 - ptrY * 0.6, -2.5);
 
       rootGroup.visible = live.opacity > 0.03;
       container.style.opacity = String(live.opacity);
-      forgePointLight.intensity = live.forgeLight * live.opacity;
-      forgePointLight.position.set(live.wx + 0.85, live.wy - 0.35, 1.4);
+      const kineticBoost = prefersReducedMotion ? 0 : scrollVelocity * 0.65;
+      forgePointLight.intensity = (live.forgeLight + kineticBoost) * live.opacity;
+      forgePointLight.position.set(live.wx + 0.85 + ptrX * 0.35, live.wy - 0.35 + ptrY * 0.25, 1.4);
       overheadSpot.target.position.set(live.wx, live.wy, 0);
       overheadSpot.target.updateMatrixWorld();
 

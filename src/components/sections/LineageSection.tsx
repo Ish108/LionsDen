@@ -1,11 +1,105 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { COACHES, CoachInfo } from "@/data/lionsden";
 import { X, Instagram } from "lucide-react";
 
+function HolographicCoachCard({
+  coach,
+  reducedMotion,
+  onSelect,
+}: {
+  coach: CoachInfo;
+  reducedMotion: boolean;
+  onSelect: () => void;
+}) {
+  const [tilt, setTilt] = useState({ rx: 0, ry: 0, gx: 50, gy: 50, active: false });
+
+  const handleMove = (e: React.PointerEvent<HTMLButtonElement>) => {
+    if (reducedMotion || e.pointerType === "touch") return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / Math.max(1, rect.width);
+    const py = (e.clientY - rect.top) / Math.max(1, rect.height);
+    setTilt({
+      rx: Number(((0.5 - py) * 12).toFixed(2)),
+      ry: Number(((px - 0.5) * 12).toFixed(2)),
+      gx: Math.round(px * 100),
+      gy: Math.round(py * 100),
+      active: true,
+    });
+  };
+
+  const handleLeave = () => {
+    setTilt({ rx: 0, ry: 0, gx: 50, gy: 50, active: false });
+  };
+
+  return (
+    <button
+      type="button"
+      onClick={onSelect}
+      onPointerMove={handleMove}
+      onPointerLeave={handleLeave}
+      style={{
+        transform: reducedMotion
+          ? undefined
+          : `perspective(800px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
+      }}
+      className="group relative flex cursor-pointer flex-col justify-between overflow-hidden border border-[#1D1F24] bg-[#0B0C0E] p-3.5 text-left transition-[transform,border-color] duration-200 ease-out will-change-transform hover:border-[#E29A21]"
+    >
+      {/* Brushed-Bronze Holographic Foil Glare */}
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-0 transition-opacity duration-300 ${
+          tilt.active ? "opacity-100" : "opacity-0"
+        }`}
+        style={{
+          background: `radial-gradient(circle 160px at ${tilt.gx}% ${tilt.gy}%, rgba(226,154,33,0.16), rgba(244,242,236,0.04) 45%, transparent 72%)`,
+        }}
+      />
+
+      <div className="relative flex items-center gap-3.5">
+        <div className="h-16 w-16 shrink-0 overflow-hidden border border-[#2D3038] bg-[#16181C] transition-colors group-hover:border-[#E29A21]">
+          <img
+            src={coach.image}
+            alt={coach.name}
+            loading="lazy"
+            decoding="async"
+            className="h-full w-full object-cover object-top grayscale transition-all duration-300 group-hover:scale-105 group-hover:grayscale-0"
+          />
+        </div>
+        <div className="min-w-0">
+          <div className="font-mono-tech truncate text-[10px] text-[#E29A21]">
+            {coach.badge}
+          </div>
+          <div className="font-display truncate text-lg text-[#F4F2EC]">
+            {coach.name}
+          </div>
+          <div className="font-mono-tech truncate text-[10px] text-[#A6A8B0]">
+            &ldquo;{coach.moniker}&rdquo;
+          </div>
+        </div>
+      </div>
+
+      {/* Interactive Stat-Reel Footer */}
+      <div className="relative mt-3 flex items-center justify-between gap-2 border-t border-[#1D1F24] pt-2.5">
+        <span className="font-mono-tech truncate text-[9px] text-[#888C96] group-hover:text-[#F4F2EC]">
+          {coach.experience} • {coach.specialties[0]}
+        </span>
+        <span className="font-mono-tech shrink-0 text-[9px] text-[#E29A21]">
+          DOSSIER →
+        </span>
+      </div>
+    </button>
+  );
+}
+
 export default function LineageSection() {
   const [selectedCoach, setSelectedCoach] = useState<CoachInfo | null>(null);
+  const [reducedMotion, setReducedMotion] = useState(false);
+
+  useEffect(() => {
+    setReducedMotion(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  }, []);
 
   return (
     <section
@@ -166,33 +260,12 @@ export default function LineageSection() {
 
           <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {COACHES.map((coach) => (
-              <button
+              <HolographicCoachCard
                 key={coach.id}
-                type="button"
-                onClick={() => setSelectedCoach(coach)}
-                className="group flex cursor-pointer items-center gap-3.5 border border-[#1D1F24] bg-[#0B0C0E] p-3 text-left transition-colors hover:border-[#E29A21]"
-              >
-                <div className="h-16 w-16 shrink-0 overflow-hidden border border-[#2D3038] bg-[#16181C]">
-                  <img
-                    src={coach.image}
-                    alt={coach.name}
-                    loading="lazy"
-                    decoding="async"
-                    className="h-full w-full object-cover object-top grayscale transition-all duration-300 group-hover:scale-105 group-hover:grayscale-0"
-                  />
-                </div>
-                <div className="min-w-0">
-                  <div className="font-mono-tech truncate text-[10px] text-[#E29A21]">
-                    {coach.badge}
-                  </div>
-                  <div className="font-display truncate text-lg text-[#F4F2EC]">
-                    {coach.name}
-                  </div>
-                  <div className="font-mono-tech truncate text-[10px] text-[#A6A8B0]">
-                    &ldquo;{coach.moniker}&rdquo;
-                  </div>
-                </div>
-              </button>
+                coach={coach}
+                reducedMotion={reducedMotion}
+                onSelect={() => setSelectedCoach(coach)}
+              />
             ))}
           </div>
         </div>

@@ -1,7 +1,13 @@
 "use client";
 
-import React, { useState } from "react";
-import { Menu, X, Play } from "lucide-react";
+import React, { useEffect, useState } from "react";
+import { Menu, X, Play, Volume2, VolumeX } from "lucide-react";
+import {
+  isSoundEnabled,
+  playHeavyBagThud,
+  setSoundEnabled,
+  subscribeSoundState,
+} from "@/lib/fight-audio";
 
 interface NavbarProps {
   onReplayIntro: () => void;
@@ -16,9 +22,22 @@ const NAV_LINKS = [
 
 export default function Navbar({ onReplayIntro }: NavbarProps) {
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [fxOn, setFxOn] = useState(false);
+
+  useEffect(() => {
+    setFxOn(isSoundEnabled());
+    return subscribeSoundState(setFxOn);
+  }, []);
+
+  const toggleSound = () => {
+    const next = !fxOn;
+    setSoundEnabled(next);
+    if (next) playHeavyBagThud(true);
+  };
 
   const handleLinkClick = (href: string) => {
     setDrawerOpen(false);
+    playHeavyBagThud();
     const el = document.querySelector(href);
     if (el) {
       el.scrollIntoView({ behavior: "smooth" });
@@ -75,6 +94,22 @@ export default function Navbar({ onReplayIntro }: NavbarProps) {
             >
               MEMBERSHIP
             </a>
+
+            <button
+              type="button"
+              onClick={toggleSound}
+              aria-pressed={fxOn}
+              aria-label="Toggle fight sound effects"
+              title={fxOn ? "Fight FX: ON" : "Fight FX: OFF"}
+              className={`font-mono-tech inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 border px-2.5 py-2 text-[10px] transition-colors sm:min-h-[44px] sm:px-3 ${
+                fxOn
+                  ? "border-[#E29A21] bg-[#E29A21]/15 text-[#E29A21]"
+                  : "border-[#2D3038] bg-[#101114] text-[#888C96] hover:border-[#E29A21] hover:text-[#F4F2EC]"
+              }`}
+            >
+              {fxOn ? <Volume2 className="h-3.5 w-3.5" /> : <VolumeX className="h-3.5 w-3.5" />}
+              <span className="hidden sm:inline">FX</span>
+            </button>
 
             <a
               href="#trial"

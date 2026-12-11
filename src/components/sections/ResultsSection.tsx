@@ -6,6 +6,7 @@ import { BookOpen, Star, X } from "lucide-react";
 
 export default function ResultsSection() {
   const [articleOpen, setArticleOpen] = useState(false);
+  const [splitPct, setSplitPct] = useState(52);
   const metricsRef = useRef<HTMLDivElement>(null);
   const [counts, setCounts] = useState({ years: 21, branches: 6, rating: 4.8 });
   const hasAnimated = useRef(false);
@@ -251,6 +252,131 @@ export default function ResultsSection() {
             >
               READ 5-STEP BEGINNER MANIFESTO →
             </button>
+          </div>
+        </div>
+
+        {/* 12-Week Transformation Interactive Split Slider */}
+        <div className="mt-8 grid grid-cols-1 gap-6 border border-[#2D3038] bg-[#101114] p-5 sm:p-6 lg:grid-cols-12 lg:items-center">
+          <div className="lg:col-span-5">
+            <span className="font-mono-tech text-[10px] text-[#E29A21]">
+              12-WEEK TRANSFORMATION SPLIT
+            </span>
+            <h3 className="font-display mt-2 text-3xl text-[#F4F2EC]">
+              WEEK 01 → WEEK 12 EVOLUTION
+            </h3>
+            <p className="mt-2 text-xs leading-relaxed text-[#A6A8B0]">
+              Drag across the cage lens to compare the structured progression from Week 01
+              fundamentals to Week 12 fight-ready conditioning.
+            </p>
+            <div className="mt-4 grid grid-cols-2 gap-3 border-t border-[#1D1F24] pt-4">
+              <div>
+                <div className="font-mono-tech text-[10px] text-[#888C96]">WEEK 01 BASELINE</div>
+                <div className="font-mono-tech mt-1 text-xs text-[#F4F2EC]">
+                  GUARD • FOOTWORK • 2-MIN ROUNDS
+                </div>
+              </div>
+              <div>
+                <div className="font-mono-tech text-[10px] text-[#E29A21]">WEEK 12 FIGHT-READY</div>
+                <div className="font-mono-tech mt-1 text-xs text-[#F4F2EC]">
+                  3×3 SPARRING • FAT LOSS • POWER
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="relative lg:col-span-7">
+            <div className="relative aspect-[16/9] w-full overflow-hidden border border-[#2D3038] bg-[#08090A] select-none">
+              {/* Right / Base Layer: Week 12 Fight-Ready */}
+              <img
+                src="/images/programs/transformation.jpg"
+                alt="Week 12 combat conditioning and fight-ready athletes"
+                loading="lazy"
+                decoding="async"
+                className="h-full w-full object-cover contrast-125"
+              />
+              <span className="font-mono-tech pointer-events-none absolute right-3 top-3 border border-[#E29A21]/60 bg-[#08090A]/85 px-2.5 py-1 text-[10px] text-[#E29A21]">
+                WEEK 12 // FIGHT-READY
+              </span>
+
+              {/* Left / Clipped Layer: Week 01 Baseline */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 overflow-hidden"
+                style={{ clipPath: `inset(0 ${100 - splitPct}% 0 0)` }}
+              >
+                <img
+                  src="/images/facility-training.jpg"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  className="h-full w-full object-cover grayscale contrast-110"
+                />
+                <span className="font-mono-tech absolute left-3 top-3 border border-[#2D3038] bg-[#08090A]/85 px-2.5 py-1 text-[10px] text-[#F4F2EC]">
+                  WEEK 01 // BASELINE
+                </span>
+              </div>
+
+              {/* Vertical Gold Divider Handle */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-y-0 z-10 w-0.5 bg-[#E29A21]"
+                style={{ left: `${splitPct}%` }}
+              >
+                <div className="font-mono-tech absolute left-1/2 top-1/2 flex h-9 w-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-[#E29A21] bg-[#08090A] text-[10px] text-[#E29A21] shadow-lg">
+                  ↔
+                </div>
+              </div>
+
+              {/* Accessible Full-Area Range Control */}
+              <input
+                type="range"
+                min={10}
+                max={90}
+                value={splitPct}
+                onChange={(e) => setSplitPct(Number(e.target.value))}
+                aria-label="Compare Week 01 Baseline and Week 12 Fight-Ready conditioning"
+                className="absolute inset-0 z-20 h-full w-full cursor-ew-resize opacity-0"
+              />
+            </div>
+          </div>
+        </div>
+
+        {/* Kinetic Opposing Review Marquee Wall */}
+        <div
+          aria-label="Verified Member Review Wall"
+          className="marquee-group mt-8 space-y-3 overflow-hidden border-y border-[#1D1F24] py-4"
+        >
+          <div className="marquee-track-left gap-4">
+            {[...REVIEWS, ...REVIEWS, ...REVIEWS].map((r, i) => (
+              <div
+                key={`mq-l-${r.id}-${i}`}
+                className="flex shrink-0 items-center gap-3 border border-[#1D1F24] bg-[#0B0C0E] px-4 py-2.5"
+              >
+                <span className="font-mono-tech text-[10px] text-[#E29A21]">5.0★</span>
+                <span className="max-w-xs truncate text-xs text-[#F4F2EC]">
+                  &ldquo;{r.quote}&rdquo;
+                </span>
+                <span className="font-mono-tech text-[10px] text-[#888C96]">
+                  — {r.author}
+                </span>
+              </div>
+            ))}
+          </div>
+          <div className="marquee-track-right gap-4">
+            {[...REVIEWS.slice().reverse(), ...REVIEWS, ...REVIEWS].map((r, i) => (
+              <div
+                key={`mq-r-${r.id}-${i}`}
+                className="flex shrink-0 items-center gap-3 border border-[#1D1F24] bg-[#101114] px-4 py-2.5"
+              >
+                <span className="font-mono-tech text-[10px] text-[#E29A21]">{r.program}</span>
+                <span className="max-w-xs truncate text-xs text-[#A6A8B0]">
+                  &ldquo;{r.quote}&rdquo;
+                </span>
+                <span className="font-mono-tech text-[10px] text-[#888C96]">
+                  {r.meta}
+                </span>
+              </div>
+            ))}
           </div>
         </div>
       </div>

@@ -3,6 +3,7 @@
 import React, { useState, useCallback, useEffect } from "react";
 import IntroPortal from "@/components/IntroPortal";
 import Navbar from "@/components/Navbar";
+import CursorShaderField from "@/components/CursorShaderField";
 import LionStage3D from "@/components/LionStage3D";
 import LionClawCursor from "@/components/LionClawCursor";
 import SectionTelemetryRail from "@/components/SectionTelemetryRail";
@@ -107,6 +108,9 @@ export default function HomeClient() {
         aria-hidden="true"
         className="arch-grid-lines pointer-events-none fixed inset-0 z-0 opacity-90"
       />
+
+      {/* Global Pointer GLSL Bronze Wake Shader (active once inside the Den) */}
+      <CursorShaderField active={!introOpen} />
 
       {/* Cinematic Video Roar -> Jaw Portal Intro */}
       <IntroPortal isOpen={introOpen} onEnterComplete={handleEnterComplete} />

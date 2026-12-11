@@ -2,7 +2,8 @@
 
 import React, { useEffect, useState } from "react";
 import { ALL_TRIAL_SLOTS, BRANCHES, BRAND_INFO, DISCIPLINES } from "@/data/lionsden";
-import { CheckCircle2, MessageCircle } from "lucide-react";
+import { CheckCircle2, Download, MessageCircle } from "lucide-react";
+import { playRoundBell } from "@/lib/fight-audio";
 
 interface TrialPassSectionProps {
   selectedBranchId: string;
@@ -55,9 +56,13 @@ export default function TrialPassSection({
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [formError, setFormError] = useState<string | null>(null);
   const [confirmedPass, setConfirmedPass] = useState<BookingResponse | null>(null);
+  const [cardTilt, setCardTilt] = useState({ rx: 0, ry: 0, gx: 50, gy: 50, hovering: false });
+  const [reducedMotion, setReducedMotion] = useState(false);
+  const [burstActive, setBurstActive] = useState(false);
 
   useEffect(() => {
     setPreferredDate(getNextTrainingDate());
+    setReducedMotion(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   }, []);
 
   const activeBranch = BRANCHES.find((b) => b.id === selectedBranchId) ?? BRANCHES[0];
@@ -69,9 +74,35 @@ export default function TrialPassSection({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitting(true);
     setFieldErrors({});
     setFormError(null);
+
+    // Client-side validation guard prevents unnecessary 400 network console errors
+    const localErrors: Record<string, string> = {};
+    const cleanName = fullName.trim();
+    const digits = phone.replace(/\D/g, "");
+    const cleanEmail = email.trim();
+
+    if (cleanName.length < 2) {
+      localErrors.fullName = "Enter your full name (at least 2 characters).";
+    }
+    if (digits.length < 10) {
+      localErrors.phone = "Enter a valid 10-digit WhatsApp mobile number.";
+    }
+    if (cleanEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+      localErrors.email = "Enter a valid email address.";
+    }
+    if (!preferredDate) {
+      localErrors.preferredDate = "Pick a preferred trial date (Mon–Sat).";
+    }
+
+    if (Object.keys(localErrors).length > 0) {
+      setFieldErrors(localErrors);
+      setFormError("Please fix the highlighted fields before confirming your pass.");
+      return;
+    }
+
+    setSubmitting(true);
 
     try {
       const response = await fetch("/api/trial-booking", {
@@ -94,12 +125,102 @@ export default function TrialPassSection({
         setFormError(data.error ?? "Please verify your details and try again.");
       } else {
         setConfirmedPass(data);
+        playRoundBell();
+        setBurstActive(true);
+        window.setTimeout(() => setBurstActive(false), 1400);
       }
     } catch {
       setFormError("Network error while issuing pass. Call +91 98997 62760 directly.");
     } finally {
       setSubmitting(false);
     }
+  };
+
+  const handleCardPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (reducedMotion || e.pointerType === "touch") return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / Math.max(1, rect.width);
+    const py = (e.clientY - rect.top) / Math.max(1, rect.height);
+    setCardTilt({
+      rx: Number(((0.5 - py) * 10).toFixed(2)),
+      ry: Number(((px - 0.5) * 12).toFixed(2)),
+      gx: Math.round(px * 100),
+      gy: Math.round(py * 100),
+      hovering: true,
+    });
+  };
+
+  const resetCardTilt = () => {
+    setCardTilt({ rx: 0, ry: 0, gx: 50, gy: 50, hovering: false });
+  };
+
+  const downloadPassPng = () => {
+    const canvas = document.createElement("canvas");
+    canvas.width = 800;
+    canvas.height = 1120;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    // Background obsidian card
+    ctx.fillStyle = "#08090A";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = "#111216";
+    ctx.fillRect(36, 36, 728, 1048);
+    ctx.strokeStyle = "#E29A21";
+    ctx.lineWidth = 4;
+    ctx.strokeRect(36, 36, 728, 1048);
+
+    // Top banner
+    ctx.fillStyle = "#E29A21";
+    ctx.fillRect(36, 36, 728, 12);
+
+    ctx.fillStyle = "#F4F2EC";
+    ctx.font = "bold 44px sans-serif";
+    ctx.fillText("LION'S DEN FIGHT CLUB", 76, 122);
+    ctx.fillStyle = "#E29A21";
+    ctx.font = "bold 24px monospace";
+    ctx.fillText("TRIAL ACCESS PASS // FREE 1-DAY", 76, 166);
+
+    ctx.fillStyle = "#F4F2EC";
+    ctx.font = "bold 76px sans-serif";
+    ctx.fillText(confirmedPass?.passId ?? "LD-2019-PASS", 76, 290);
+
+    // Details box
+    ctx.strokeStyle = "#2D3038";
+    ctx.lineWidth = 2;
+    ctx.strokeRect(76, 360, 648, 420);
+
+    const rows = [
+      ["ATHLETE", (liveAthleteName || "GUEST FIGHTER").toUpperCase()],
+      ["BRANCH", activeBranch.name],
+      ["DISCIPLINE", activeDiscipline.name],
+      ["DATE", preferredDate || "MON–SAT"],
+      ["TIME SLOT", selectedSlot],
+    ];
+    rows.forEach(([label, val], idx) => {
+      const y = 430 + idx * 72;
+      ctx.fillStyle = "#888C96";
+      ctx.font = "bold 18px monospace";
+      ctx.fillText(label, 108, y);
+      ctx.fillStyle = idx === 0 ? "#E29A21" : "#F4F2EC";
+      ctx.font = "bold 24px monospace";
+      ctx.fillText(String(val).slice(0, 34), 270, y);
+    });
+
+    // Stylized barcode strip
+    ctx.fillStyle = "#F4F2EC";
+    for (let x = 140; x < 660; x += 14) {
+      ctx.fillRect(x, 860, (x % 28 === 0 ? 7 : 3), 92);
+    }
+
+    ctx.fillStyle = "#A6A8B0";
+    ctx.font = "18px monospace";
+    ctx.fillText("LOANER GLOVES & WRAPS PROVIDED • +91 98997 62760", 120, 1020);
+
+    const link = document.createElement("a");
+    link.download = `lionsden-trial-pass-${(confirmedPass?.passId || "pass").toLowerCase()}.png`;
+    link.href = canvas.toDataURL("image/png");
+    link.click();
   };
 
   const whatsappSummary = encodeURIComponent(
@@ -115,15 +236,31 @@ export default function TrialPassSection({
       className="relative flex min-h-screen w-full items-center overflow-hidden border-b border-[#1D1F24] py-20 lg:py-28"
     >
       <div className="relative mx-auto grid w-full max-w-[1440px] grid-cols-1 items-center gap-12 px-4 sm:px-8 lg:grid-cols-12">
-        {/* Left Column: Tilted Physical TRIAL ACCESS PASS Card (z-10 so 3D Lion z-20 docks flush inside socket!) */}
+        {/* Left Column: Tilted 3D Foil TRIAL ACCESS PASS Card (z-10 so 3D Lion z-20 docks flush inside socket!) */}
         <div className="relative z-10 flex justify-center lg:col-span-5">
           <div
-            className="relative flex min-h-[450px] w-full max-w-[330px] flex-col justify-between rounded-xl border border-[#2D3038] bg-[#111216] p-6 shadow-2xl sm:min-h-[480px]"
+            onPointerMove={handleCardPointerMove}
+            onPointerLeave={resetCardTilt}
+            className="relative flex min-h-[450px] w-full max-w-[330px] flex-col justify-between overflow-hidden rounded-xl border border-[#2D3038] bg-[#111216] p-6 shadow-2xl transition-transform duration-200 ease-out will-change-transform sm:min-h-[480px]"
             style={{
-              transform: "rotate(-3.5deg)",
-              boxShadow: "0 24px 60px rgba(0,0,0,0.65)",
+              transform: reducedMotion
+                ? "rotate(-3.5deg)"
+                : `perspective(900px) rotate(-3.5deg) rotateX(${cardTilt.rx}deg) rotateY(${cardTilt.ry}deg)`,
+              boxShadow: burstActive
+                ? "0 0 65px rgba(226,154,33,0.45), 0 24px 60px rgba(0,0,0,0.65)"
+                : "0 24px 60px rgba(0,0,0,0.65)",
             }}
           >
+            {/* Dynamic Gold-Foil Specular Sheen */}
+            <div
+              aria-hidden="true"
+              className={`pointer-events-none absolute inset-0 transition-opacity duration-300 ${
+                cardTilt.hovering ? "opacity-100" : "opacity-0"
+              }`}
+              style={{
+                background: `radial-gradient(circle 220px at ${cardTilt.gx}% ${cardTilt.gy}%, rgba(226,154,33,0.22), rgba(244,242,236,0.06) 42%, transparent 72%)`,
+              }}
+            />
             {/* Top Pass Header */}
             <div className="flex items-start justify-between">
               <div
@@ -280,15 +417,23 @@ export default function TrialPassSection({
                   href={`${BRAND_INFO.whatsappUrl}?text=${whatsappSummary}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-mono-tech inline-flex items-center gap-2 bg-[#E29A21] px-5 py-3.5 text-xs font-medium text-[#08090A] transition-colors hover:bg-[#F2AC33]"
+                  className="font-mono-tech inline-flex min-h-[44px] items-center gap-2 bg-[#E29A21] px-5 py-3.5 text-xs font-medium text-[#08090A] transition-colors hover:bg-[#F2AC33]"
                 >
                   <MessageCircle className="h-4 w-4" />
                   <span>SEND PASS TO WHATSAPP →</span>
                 </a>
                 <button
                   type="button"
+                  onClick={downloadPassPng}
+                  className="font-mono-tech inline-flex min-h-[44px] cursor-pointer items-center gap-2 border border-[#E29A21] bg-[#0B0C0E] px-5 py-3.5 text-xs text-[#E29A21] transition-colors hover:bg-[#E29A21] hover:text-[#08090A]"
+                >
+                  <Download className="h-4 w-4" />
+                  <span>DOWNLOAD PASS (PNG)</span>
+                </button>
+                <button
+                  type="button"
                   onClick={() => setConfirmedPass(null)}
-                  className="font-mono-tech cursor-pointer border border-[#2D3038] bg-[#0B0C0E] px-5 py-3.5 text-xs text-[#A6A8B0] hover:border-[#E29A21] hover:text-[#F4F2EC]"
+                  className="font-mono-tech min-h-[44px] cursor-pointer border border-[#2D3038] bg-[#0B0C0E] px-5 py-3.5 text-xs text-[#A6A8B0] hover:border-[#E29A21] hover:text-[#F4F2EC]"
                 >
                   BOOK ANOTHER PASS
                 </button>

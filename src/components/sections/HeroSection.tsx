@@ -1,10 +1,38 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { BRAND_INFO } from "@/data/lionsden";
+import { playHeavyBagThud } from "@/lib/fight-audio";
 
 export default function HeroSection() {
+  const [tilt, setTilt] = useState({ rx: 0, ry: 0, gx: 50, gy: 12 });
+  const [reducedMotion, setReducedMotion] = useState(false);
+
+  useEffect(() => {
+    setReducedMotion(
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    );
+  }, []);
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLElement>) => {
+    if (reducedMotion || e.pointerType === "touch") return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const nx = ((e.clientX - rect.left) / Math.max(1, rect.width)) * 2 - 1;
+    const ny = ((e.clientY - rect.top) / Math.max(1, rect.height)) * 2 - 1;
+    setTilt({
+      rx: Number((-ny * 5.5).toFixed(2)),
+      ry: Number((nx * 6.5).toFixed(2)),
+      gx: Math.round(50 + nx * 22),
+      gy: Math.round(16 + ny * 16),
+    });
+  };
+
+  const resetTilt = () => {
+    setTilt({ rx: 0, ry: 0, gx: 50, gy: 12 });
+  };
+
   const scrollToTrial = () => {
+    playHeavyBagThud();
     const el = document.querySelector("#trial");
     if (el) el.scrollIntoView({ behavior: "smooth" });
   };
@@ -13,15 +41,16 @@ export default function HeroSection() {
     <section
       id="hero"
       data-lion-section="hero"
+      onPointerMove={handlePointerMove}
+      onPointerLeave={resetTilt}
       className="relative flex min-h-screen w-full flex-col justify-between overflow-hidden border-b border-[#1D1F24] pt-14"
     >
-      {/* Overhead Volumetric Spotlight Beam */}
+      {/* Overhead Volumetric Spotlight Beam — responds subtly to cursor angle */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[80vh]"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[82vh] transition-[background] duration-300"
         style={{
-          background:
-            "radial-gradient(ellipse 36% 62% at 50% 8%, rgba(244,242,236,0.16) 0%, rgba(226,154,33,0.08) 38%, transparent 78%)",
+          background: `radial-gradient(ellipse 38% 64% at ${tilt.gx}% ${tilt.gy}%, rgba(244,242,236,0.18) 0%, rgba(226,154,33,0.1) 38%, transparent 78%)`,
         }}
       />
 
@@ -57,7 +86,15 @@ export default function HeroSection() {
           data-lion-scale="0.88"
           className="pointer-events-none absolute left-1/2 top-1/2 flex h-[230px] w-[230px] -translate-x-1/2 -translate-y-1/2 items-center justify-center sm:h-[320px] sm:w-[320px] lg:h-[380px] lg:w-[380px]"
         >
-          <svg viewBox="0 0 360 360" className="h-full w-full drop-shadow-[0_24px_45px_rgba(0,0,0,0.85)]">
+          <svg
+            viewBox="0 0 360 360"
+            className="h-full w-full drop-shadow-[0_24px_45px_rgba(0,0,0,0.85)] transition-transform duration-300 ease-out will-change-transform"
+            style={{
+              transform: reducedMotion
+                ? undefined
+                : `perspective(900px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
+            }}
+          >
             <defs>
               <linearGradient id="steelBevelHero" x1="0%" y1="0%" x2="100%" y2="100%">
                 <stop offset="0%" stopColor="#606772" />

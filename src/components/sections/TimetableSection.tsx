@@ -1,7 +1,87 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { BRANCHES, TIMETABLE_SLOTS, TimetableSlot } from "@/data/lionsden";
+
+const SLOT_WINDOWS: { id: string; startMin: number; endMin: number }[] = [
+  { id: "slot-0600", startMin: 360, endMin: 420 },
+  { id: "slot-0700", startMin: 420, endMin: 480 },
+  { id: "slot-0800", startMin: 480, endMin: 540 },
+  { id: "slot-1600", startMin: 960, endMin: 1020 },
+  { id: "slot-1700", startMin: 1020, endMin: 1080 },
+  { id: "slot-1800", startMin: 1080, endMin: 1140 },
+  { id: "slot-1900", startMin: 1140, endMin: 1200 },
+  { id: "slot-2000", startMin: 1200, endMin: 1260 },
+];
+
+interface IstStatus {
+  liveSlotId: string | null;
+  headline: string;
+  subline: string;
+  progressPct: number;
+}
+
+function computeIstStatus(): IstStatus {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "Asia/Kolkata",
+    weekday: "short",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+  }).formatToParts(new Date());
+
+  const weekday = parts.find((p) => p.type === "weekday")?.value ?? "Mon";
+  const rawHour = parseInt(parts.find((p) => p.type === "hour")?.value ?? "0", 10);
+  const hour = rawHour === 24 ? 0 : rawHour;
+  const minute = parseInt(parts.find((p) => p.type === "minute")?.value ?? "0", 10);
+  const nowMin = hour * 60 + minute;
+
+  if (weekday === "Sun") {
+    return {
+      liveSlotId: null,
+      headline: "NEXT SESSION // MON 06:00 AM IST",
+      subline: "SUNDAY MAT RECOVERY DAY",
+      progressPct: 100,
+    };
+  }
+
+  const activeWindow = SLOT_WINDOWS.find(
+    (w) => nowMin >= w.startMin && nowMin < w.endMin
+  );
+  if (activeWindow) {
+    const slot = TIMETABLE_SLOTS.find((s) => s.id === activeWindow.id);
+    const remaining = activeWindow.endMin - nowMin;
+    const elapsed = nowMin - activeWindow.startMin;
+    return {
+      liveSlotId: activeWindow.id,
+      headline: `LIVE NOW (IST) // ${slot?.session ?? "ACTIVE BATCH"}`,
+      subline: `${remaining}M LEFT IN ROUND`,
+      progressPct: Math.round((elapsed / 60) * 100),
+    };
+  }
+
+  const nextWindow = SLOT_WINDOWS.find((w) => w.startMin > nowMin);
+  if (nextWindow) {
+    const nextSlot = TIMETABLE_SLOTS.find((s) => s.id === nextWindow.id);
+    const diff = nextWindow.startMin - nowMin;
+    const hrs = Math.floor(diff / 60);
+    const mins = diff % 60;
+    const countdown = hrs > 0 ? `${hrs}H ${mins}M` : `${mins}M`;
+    return {
+      liveSlotId: null,
+      headline: `NEXT BATCH IN ${countdown} // ${nextSlot?.timeSlot ?? ""} IST`,
+      subline: nextSlot?.session ?? "UPCOMING",
+      progressPct: Math.max(8, Math.min(95, 100 - Math.round((diff / 420) * 100))),
+    };
+  }
+
+  return {
+    liveSlotId: null,
+    headline: "NEXT SESSION // TOMORROW 06:00 AM IST",
+    subline: "MORNING MMA OPENS 06:00 AM",
+    progressPct: 100,
+  };
+}
 
 interface TimetableSectionProps {
   selectedBranchId: string;
@@ -26,6 +106,15 @@ export default function TimetableSection({
 }: TimetableSectionProps) {
   const [activeFilter, setActiveFilter] = useState("all");
   const [focusedSlotId, setFocusedSlotId] = useState("slot-0700");
+  const [istStatus, setIstStatus] = useState<IstStatus | null>(null);
+
+  useEffect(() => {
+    setIstStatus(computeIstStatus());
+    const id = window.setInterval(() => {
+      setIstStatus(computeIstStatus());
+    }, 30000);
+    return () => window.clearInterval(id);
+  }, []);
 
   const filteredSlots = TIMETABLE_SLOTS.filter((slot) =>
     activeFilter === "all" ? true : slot.disciplineId === activeFilter
@@ -160,6 +249,52 @@ export default function TimetableSection({
             </div>
           </div>
 
+          {/* Live IST Arena Clock Banner */}
+          <div
+            data-ist-live="true"
+            className="mb-5 flex flex-wrap items-center justify-between gap-3 border border-[#1D1F24] bg-[#101114] px-4 py-2.5"
+          >
+            <div className="flex items-center gap-2.5">
+              <span
+                className={`h-2 w-2 rounded-full ${
+                  istStatus?.liveSlotId
+                    ? "animate-pulse bg-[#E29A21]"
+                    : "bg-[#888C96]"
+                }`}
+              />
+              <span className="font-mono-tech text-[10px] text-[#F4F2EC]">
+                {istStatus?.headline ?? "LIVE ARENA CLOCK // MON–SAT 06:00–21:00 IST"}
+              </span>
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="font-mono-tech text-[10px] text-[#E29A21]">
+                {istStatus?.subline ?? "SYNCING IST..."}
+              </span>
+              <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5 -rotate-90">
+                <circle
+                  cx="12"
+                  cy="12"
+                  r="9"
+                  fill="none"
+                  stroke="#1D1F24"
+                  strokeWidth="2.5"
+                />
+                <circle
+                  cx="12"
+                  cy="12"
+                  r="9"
+                  fill="none"
+                  stroke="#E29A21"
+                  strokeWidth="2.5"
+                  strokeDasharray={56.5}
+                  strokeDashoffset={
+                    56.5 - (56.5 * (istStatus?.progressPct ?? 0)) / 100
+                  }
+                />
+              </svg>
+            </div>
+          </div>
+
           {/* Discipline Filter Tabs matching Reference 6 */}
           <div className="grid grid-cols-3 gap-2 sm:grid-cols-7">
             {FILTER_TABS.map((tab) => (
@@ -198,6 +333,7 @@ export default function TimetableSection({
           <div className="mt-2 space-y-2.5">
             {filteredSlots.map((slot) => {
               const isFocused = focusedSlotId === slot.id;
+              const isLiveNow = istStatus?.liveSlotId === slot.id;
               return (
                 <div
                   key={slot.id}
@@ -210,8 +346,13 @@ export default function TimetableSection({
                   }`}
                 >
                   <div className="px-4 pt-3 sm:col-span-3 sm:py-3.5">
-                    <div className="font-mono-tech text-[10px] text-[#888C96]">
-                      {slot.dayRange}
+                    <div className="font-mono-tech flex items-center gap-2 text-[10px] text-[#888C96]">
+                      <span>{slot.dayRange}</span>
+                      {isLiveNow && (
+                        <span className="bg-[#E29A21] px-1.5 py-0.5 text-[9px] font-medium text-[#08090A]">
+                          LIVE NOW
+                        </span>
+                      )}
                     </div>
                     <div className="font-mono-tech text-xs text-[#F4F2EC]">
                       {slot.timeSlot}
